@@ -745,10 +745,11 @@ pub struct wavefront_heuristic_t {
     pub max_wf_score: ::std::os::raw::c_int,
     pub max_sw_score_offset: ::std::os::raw::c_int,
     pub max_sw_score_k: ::std::os::raw::c_int,
+    pub zdrop_last_score: ::std::os::raw::c_int,
 }
 #[allow(clippy::unnecessary_operation, clippy::identity_op)]
 const _: () = {
-    ["Size of wavefront_heuristic_t"][::std::mem::size_of::<wavefront_heuristic_t>() - 52usize];
+    ["Size of wavefront_heuristic_t"][::std::mem::size_of::<wavefront_heuristic_t>() - 56usize];
     ["Alignment of wavefront_heuristic_t"]
         [::std::mem::align_of::<wavefront_heuristic_t>() - 4usize];
     ["Offset of field: wavefront_heuristic_t::strategy"]
@@ -777,6 +778,8 @@ const _: () = {
         [::std::mem::offset_of!(wavefront_heuristic_t, max_sw_score_offset) - 44usize];
     ["Offset of field: wavefront_heuristic_t::max_sw_score_k"]
         [::std::mem::offset_of!(wavefront_heuristic_t, max_sw_score_k) - 48usize];
+    ["Offset of field: wavefront_heuristic_t::zdrop_last_score"]
+        [::std::mem::offset_of!(wavefront_heuristic_t, zdrop_last_score) - 52usize];
 };
 unsafe extern "C" {
     pub fn wavefront_heuristic_set_none(wf_heuristic: *mut wavefront_heuristic_t);
@@ -958,7 +961,7 @@ const _: () = {
     ["Offset of field: wavefront_aligner_attr_t::heuristic"]
         [::std::mem::offset_of!(wavefront_aligner_attr_t, heuristic) - 84usize];
     ["Offset of field: wavefront_aligner_attr_t::memory_mode"]
-        [::std::mem::offset_of!(wavefront_aligner_attr_t, memory_mode) - 136usize];
+        [::std::mem::offset_of!(wavefront_aligner_attr_t, memory_mode) - 140usize];
     ["Offset of field: wavefront_aligner_attr_t::mm_allocator"]
         [::std::mem::offset_of!(wavefront_aligner_attr_t, mm_allocator) - 144usize];
     ["Offset of field: wavefront_aligner_attr_t::plot"]
@@ -1663,11 +1666,11 @@ const _: () = {
     ["Offset of field: _wavefront_aligner_t::heuristic"]
         [::std::mem::offset_of!(_wavefront_aligner_t, heuristic) - 272usize];
     ["Offset of field: _wavefront_aligner_t::memory_mode"]
-        [::std::mem::offset_of!(_wavefront_aligner_t, memory_mode) - 324usize];
+        [::std::mem::offset_of!(_wavefront_aligner_t, memory_mode) - 328usize];
     ["Offset of field: _wavefront_aligner_t::wf_components"]
         [::std::mem::offset_of!(_wavefront_aligner_t, wf_components) - 336usize];
     ["Offset of field: _wavefront_aligner_t::singletrack"]
-        [::std::mem::offset_of!(_wavefront_aligner_t, singletrack) - 328usize];
+        [::std::mem::offset_of!(_wavefront_aligner_t, singletrack) - 332usize];
     ["Offset of field: _wavefront_aligner_t::component_begin"]
         [::std::mem::offset_of!(_wavefront_aligner_t, component_begin) - 432usize];
     ["Offset of field: _wavefront_aligner_t::component_end"]
@@ -1823,6 +1826,9 @@ unsafe extern "C" {
 }
 unsafe extern "C" {
     pub fn wavefront_aligner_get_size(wf_aligner: *mut wavefront_aligner_t) -> u64;
+}
+unsafe extern "C" {
+    pub fn wavefront_aligner_cigar_endsfree_view(wf_aligner: *mut wavefront_aligner_t) -> cigar_t;
 }
 unsafe extern "C" {
     pub fn wavefront_aligner_maxtrim_cigar(wf_aligner: *mut wavefront_aligner_t) -> bool;
