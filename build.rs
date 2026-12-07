@@ -94,6 +94,11 @@ fn build_wfa() -> Result<(), Box<dyn std::error::Error>> {
         make_cmd.env("CFLAGS", "-O3");
     }
 
+    // WFA2-lib's `make all` adds -march=native unless MARCH is set
+    if env::var("PORTABLE").unwrap_or_default() == "1" {
+        make_cmd.env("MARCH", "");
+    }
+
     // Disable building examples and tools
     make_cmd.env("BUILD_EXAMPLES", "0");
     make_cmd.env("BUILD_TOOLS", "0");
@@ -150,6 +155,7 @@ fn setup_linking() {
 
     // Rerun if WFA library changes
     println!("cargo:rerun-if-changed=WFA2-lib");
+    println!("cargo:rerun-if-env-changed=PORTABLE");
     println!(
         "cargo:rerun-if-changed={}/libwfa.a",
         paths.wfa_lib_dir().display()
