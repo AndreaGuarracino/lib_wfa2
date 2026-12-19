@@ -19,17 +19,21 @@ impl BuildPaths {
 }
 
 fn setup_compiler_environment() {
-    // Set compiler environment variables to override hardcoded paths in WFA2-lib Makefile
+    // Set compiler environment variables to override hardcoded paths in WFA2-lib Makefile.
+    // The C++ bindings use C++11 (std::unique_ptr, nullptr) and WFA2-lib's Makefile sets no
+    // -std flag, so an old g++ (4.8, default gnu++98) fails. The Makefile calls $(CXX) as a
+    // command line, so flags can ride along.
+    const CXX_STD: &str = " -std=c++11";
     if cfg!(target_os = "macos") {
         env::set_var("CC", "clang");
-        env::set_var("CXX", "clang++");
+        env::set_var("CXX", format!("clang++{}", CXX_STD));
     } else if cfg!(target_os = "linux") {
         env::set_var("CC", "gcc");
-        env::set_var("CXX", "g++");
+        env::set_var("CXX", format!("g++{}", CXX_STD));
     } else {
         // Default fallback
         env::set_var("CC", "clang");
-        env::set_var("CXX", "clang++");
+        env::set_var("CXX", format!("clang++{}", CXX_STD));
     }
 }
 
